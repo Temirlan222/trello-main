@@ -8,7 +8,7 @@ import java.util.List;
 @Entity
 @Table(name = "task_lists")
 public class TaskList {
-    public TaskList(Long id, String name, Board board, List<Card> cards, Boolean isDone) {
+    public TaskList(Long id, String name, Board board, List<Card> cards, boolean isDone) {
         this.id = id;
         this.name = name;
         this.board = board;
@@ -21,7 +21,7 @@ public class TaskList {
         this.board = board;
     }
 
-    public TaskList(String name, Board board, Boolean isDone) {
+    public TaskList(String name, Board board, boolean isDone) {
         this.name = name;
         this.board = board;
         this.isDone = isDone;
@@ -58,7 +58,7 @@ public class TaskList {
         return name;
     }
 
-    public Boolean getDone() {
+    public boolean getDone() {
         return isDone;
     }
 

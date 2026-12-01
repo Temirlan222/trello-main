@@ -12,7 +12,6 @@ import com.example.trellomain.entity.Card;
 import com.example.trellomain.entity.TaskList;
 import com.example.trellomain.repository.CardRepository;
 import com.example.trellomain.repository.TaskListRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +25,6 @@ public class CardService {
     private final TaskListRepository taskListRepository;
     private final CardRepository cardRepository;
 
-    @Autowired
     public CardService(TaskListRepository taskListRepository, CardRepository cardRepository) {
         this.taskListRepository = taskListRepository;
         this.cardRepository = cardRepository;

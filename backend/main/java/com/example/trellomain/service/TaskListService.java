@@ -8,7 +8,6 @@ import com.example.trellomain.entity.Card;
 import com.example.trellomain.entity.TaskList;
 import com.example.trellomain.repository.BoardRepository;
 import com.example.trellomain.repository.TaskListRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +21,6 @@ public class TaskListService {
     private final TaskListRepository taskListRepository;
     private final BoardRepository boardRepository;
 
-    @Autowired
     public TaskListService(TaskListRepository taskListRepository, BoardRepository boardRepository) {
         this.taskListRepository = taskListRepository;
         this.boardRepository = boardRepository;
@@ -57,7 +55,7 @@ public class TaskListService {
         List<TaskList> existingLists = taskListRepository.findByBoard_Id(taskList.boardId());
 
         for (TaskList existingList : existingLists) {
-            if (Boolean.TRUE.equals(existingList.getDone())) {
+            if (existingList.getDone()) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT);
             }
         }

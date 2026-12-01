@@ -9,7 +9,6 @@ import com.example.trellomain.entity.Card;
 import com.example.trellomain.entity.Priority;
 import com.example.trellomain.entity.TaskList;
 import com.example.trellomain.repository.BoardRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +24,6 @@ public class BoardService {
     private final BoardRepository boardRepository;
     private final TaskListService taskListService;
 
-    @Autowired
     public BoardService(BoardRepository boardRepository, TaskListService taskListService) {
         this.boardRepository = boardRepository;
         this.taskListService = taskListService;
@@ -76,7 +74,7 @@ public class BoardService {
         LocalDate today = LocalDate.now();
 
         for (TaskList taskList : board.getLists()) {
-            if (!Boolean.FALSE.equals(taskList.getDone())) {
+            if (taskList.getDone()) {
                 continue;
             }
             for (Card card : taskList.getCards()) {

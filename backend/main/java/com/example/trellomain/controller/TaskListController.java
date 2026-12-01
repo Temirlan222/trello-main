@@ -4,7 +4,6 @@ import com.example.trellomain.dto.tasklist.CreateTaskListRequest;
 import com.example.trellomain.dto.tasklist.TaskListResponse;
 import com.example.trellomain.service.TaskListService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,7 +20,6 @@ import java.util.List;
 public class TaskListController {
     private final TaskListService taskListService;
 
-    @Autowired
     public TaskListController(TaskListService taskListService) {
         this.taskListService = taskListService;
     }

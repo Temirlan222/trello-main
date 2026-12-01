@@ -9,7 +9,6 @@ import com.example.trellomain.dto.card.UpdatePriorityCardRequest;
 import com.example.trellomain.dto.card.UpdateTitleCardRequest;
 import com.example.trellomain.service.CardService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +27,6 @@ import java.util.List;
 public class CardController {
     private final CardService cardService;
 
-    @Autowired
     public CardController(CardService cardService) {
         this.cardService = cardService;
     }
