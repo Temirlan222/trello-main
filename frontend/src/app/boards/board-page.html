@@ -1,0 +1,116 @@
+<div class="app-layout">
+  <aside
+    appBoardSidebar
+    [boards]="boards()"
+    [openedBoardId]="openedBoardId"
+    [isLoading]="isLoading()"
+    [loadError]="loadError()"
+    [boardDeleteErrorId]="boardDeleteErrorId()"
+    [creatingBoard]="creatingBoard()"
+    [boardCreateError]="boardCreateError()"
+    (boardSelected)="toggleBoard($event)"
+    (boardDeleted)="deleteBoard($event)"
+    (boardCreated)="addBoard($event)"
+    (creationStarted)="creatingBoard.set(true); boardCreateError.set(false)"
+    (creationCancelled)="creatingBoard.set(false)"
+  ></aside>
+
+  <main class="board-content">
+    @if (!openedBoardId && boards().length > 0) {
+      <p class="start-allert">Выбери доску слева, чтобы увидеть её колонки и карточки</p>
+    }
+    @for (board of boards(); track board.id) {
+      @if (openedBoardId === board.id) {
+        <div class="board-heading">
+          <h2>{{ board.name }}</h2>
+          @if (creatingColumnBoardId() === board.id) {
+            <form
+              class="create-column"
+              (submit)="$event.preventDefault(); addCol(colName.value, board.id)"
+            >
+              <input #colName aria-label="Название колонки" placeholder="Название колонки" />
+              <button type="submit">Добавить</button>
+              <button type="button" (click)="creatingColumnBoardId.set(null)">Отмена</button>
+              @if (columnCreateErrorBoardId() === board.id) {
+                <p class="action-error" role="alert">
+                  Не удалось добавить колонку. Попробуй ещё раз.
+                </p>
+              }
+            </form>
+          } @else {
+            <button
+              class="create-trigger"
+              type="button"
+              (click)="creatingColumnBoardId.set(board.id); columnCreateErrorBoardId.set(null)"
+            >
+              + Добавить колонку
+            </button>
+          }
+        </div>
+        <div class="board-toolbar">
+          <button
+            type="button"
+            (click)="loadFocus(board.id)"
+            [disabled]="focusLoadingBoardId() !== null"
+            [attr.aria-expanded]="focusedBoardId() === board.id"
+          >
+            @if (focusLoadingBoardId() === board.id) {
+              Загрузка…
+            } @else {
+              Важные задачи
+            }
+          </button>
+        </div>
+        @if (focusErrorBoardId() === board.id) {
+          <p class="action-error" role="alert">Не удалось загрузить важные задачи.</p>
+        }
+
+        @if (focusedBoardId() === board.id) {
+          <section appFocusPanel [cards]="focusCards()"></section>
+        }
+        <div class="columns">
+          @for (list of board.lists; track list.id) {
+            <section
+              appBoardColumn
+              [column]="list"
+              [creatingCard]="creatingCardListId() === list.id"
+              [createError]="cardCreateErrorListId() === list.id"
+              (cardCreated)="addCard($event, list.id)"
+              (creationStarted)="creatingCardListId.set(list.id); cardCreateErrorListId.set(null)"
+              (creationCancelled)="creatingCardListId.set(null)"
+            >
+              @for (card of list.cards; track card.id) {
+                <article
+                  appTaskCard
+                  [card]="card"
+                  [columnId]="list.id"
+                  [columns]="board.lists"
+                  [opened]="openedCardId === card.id"
+                  [editingDescription]="editingDescriptionCardId === card.id"
+                  [descriptionError]="descriptionErrorCardId() === card.id"
+                  [moveError]="moveErrorCardId() === card.id"
+                  [actionError]="
+                    cardActionError().cardId === card.id ? cardActionError().message : ''
+                  "
+                  (toggled)="toggleCard(card.id)"
+                  (descriptionEditStarted)="startEditingDescription(card.id)"
+                  (descriptionEditCancelled)="cancelEditingDescription()"
+                  (descriptionSaved)="changeCardDesc(card.id, $event)"
+                  (titleSaved)="changeCardTitle(card.id, $event)"
+                  (dateSaved)="changeDate(card.id, $event)"
+                  (prioritySaved)="changePriority(card.id, $event)"
+                  (moveRequested)="moveCard(card.id, $event)"
+                  (deletionRequested)="deleteCard(card.id)"
+                ></article>
+              } @empty {
+                <p>В этой колонке пока нет карточек.</p>
+              }
+            </section>
+          } @empty {
+            <p>Эта доска пуста</p>
+          }
+        </div>
+      }
+    }
+  </main>
+</div>

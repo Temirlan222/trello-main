@@ -1,0 +1,121 @@
+<button type="button" (click)="toggled.emit()" [attr.aria-expanded]="opened()" class="app-button">
+  {{ card().title }}
+</button>
+<p>
+  Приоритет:
+  <span class="priority-badge">
+    @switch (card().priority) {
+      @case ('HIGH') {
+        Высокий
+      }
+      @case ('MEDIUM') {
+        Средний
+      }
+      @case ('LOW') {
+        Низкий
+      }
+    }
+  </span>
+</p>
+
+<p class="card-date">
+  Срок:
+  @if (card().dueDate) {
+    {{ card().dueDate }}
+  } @else {
+    Не задан
+  }
+</p>
+@if (opened()) {
+  <div class="card-details">
+    <section class="card-description">
+      <h4>Описание</h4>
+      @if (editingDescription()) {
+        <textarea
+          #note
+          rows="4"
+          aria-label="Описание"
+          [value]="card().description ?? ''"
+        ></textarea>
+        <div class="description-actions">
+          <button type="button" class="card-action" (click)="descriptionSaved.emit(note.value)">
+            Сохранить
+          </button>
+          <button type="button" class="card-action" (click)="descriptionEditCancelled.emit()">
+            Отмена
+          </button>
+        </div>
+        @if (descriptionError()) {
+          <p class="action-error" role="alert">Не удалось сохранить описание. Попробуй ещё раз.</p>
+        }
+      } @else {
+        @if (card().description) {
+          <p>{{ card().description }}</p>
+        } @else {
+          <p class="description-empty">Описание пока не добавлено.</p>
+        }
+        <button type="button" class="card-action" (click)="descriptionEditStarted.emit()">
+          Изменить описание
+        </button>
+      }
+    </section>
+
+    <div class="card-setting">
+      <label>
+        Название карточки
+        <input #cardName [value]="card().title" placeholder="Новое название карточки" />
+      </label>
+      <button type="button" class="card-action" (click)="titleSaved.emit(cardName.value)">
+        Поменять название
+      </button>
+    </div>
+    <div class="card-setting">
+      <label>
+        Срок
+        <input type="date" #chosenDate [value]="card().dueDate ?? ''" />
+      </label>
+      <button type="button" class="card-action" (click)="dateSaved.emit(chosenDate.value)">
+        Поменять дату
+      </button>
+    </div>
+    <div class="card-setting">
+      <label>
+        Приоритет
+        <select #chosenPriority [value]="card().priority">
+          <option value="LOW">Низкий</option>
+          <option value="MEDIUM">Средний</option>
+          <option value="HIGH">Высокий</option>
+        </select>
+      </label>
+      <button type="button" class="card-action" (click)="prioritySaved.emit(chosenPriority.value)">
+        Сохранить приоритет
+      </button>
+    </div>
+    @if (moveTargets().length > 0) {
+      <div class="card-setting">
+        <label>
+          Переместить в колонку
+          <select #col>
+            @for (target of moveTargets(); track target.id) {
+              <option [value]="target.id">{{ target.name }}</option>
+            }
+          </select>
+        </label>
+        <button type="button" class="card-action" (click)="moveRequested.emit(col.value)">
+          Переместить
+        </button>
+        @if (moveError()) {
+          <p class="action-error" role="alert">Не удалось перенести карточку. Попробуй ещё раз.</p>
+        }
+      </div>
+    }
+    @if (actionError()) {
+      <p class="action-error" role="alert">{{ actionError() }}</p>
+    }
+    <div class="card-delete">
+      <button type="button" class="delete-action" (click)="deletionRequested.emit()">
+        Удалить карточку
+      </button>
+    </div>
+  </div>
+}

@@ -1,0 +1,108 @@
+.board-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #44546d;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.board-name:hover,
+.board-more:hover {
+  background-color: #e2e8f0;
+}
+
+.board-row.app-desk {
+  background-color: #d9e7ff;
+  border-left-color: #496fd8;
+}
+
+.app-desk .board-name {
+  color: #224383;
+  font-weight: 700;
+}
+
+.board-more {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #44546d;
+  padding: 4px 8px;
+  font-size: 19px;
+}
+
+.create-board {
+  margin-top: 16px;
+}
+
+.create-board form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:host {
+  background-color: #eaf0f8;
+  padding: 16px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:host h2 {
+  color: #62728c;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:host {
+  min-width: 0;
+}
+
+.board-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  border-left: 4px solid transparent;
+  border-radius: 8px;
+}
+
+.board-delete {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.create-board button,
+.create-trigger {
+  padding: 6px 10px;
+  background-color: white;
+  color: #365fc1;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}
+
+.create-trigger {
+  text-align: left;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.create-board input {
+  min-width: 0;
+  padding: 6px 8px;
+  background-color: white;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}
+
+.create-board input,
+.create-board button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.create-board .create-trigger {
+  font-size: 15px;
+}

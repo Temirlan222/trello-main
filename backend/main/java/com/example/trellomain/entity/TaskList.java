@@ -41,7 +41,7 @@ public class TaskList {
     @OrderBy("createdAt ASC, id ASC")
     List<Card> cards = new ArrayList<>();
 
-    private Boolean isDone = false;
+    private boolean isDone = false;
 
     protected TaskList() {
     }

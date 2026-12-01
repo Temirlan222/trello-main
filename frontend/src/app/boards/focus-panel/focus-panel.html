@@ -1,0 +1,31 @@
+<div class="focus-heading">
+  <h3 id="focus-panel-heading">Важные задачи</h3>
+  <span> Всего: {{ cards().length }} </span>
+</div>
+<div class="focus-items">
+  @for (focus of cards(); track focus.id) {
+    <article
+      class="focus-item"
+      [class.high-priority]="focus.priority === 'HIGH'"
+      [class.medium-priority]="focus.priority === 'MEDIUM'"
+      [class.low-priority]="focus.priority === 'LOW'"
+    >
+      <strong>{{ focus.title }}</strong>
+      <p>
+        <span class="priority-badge">
+          @switch (focus.priority) {
+            @case ('HIGH') {Высокий}
+            @case ('MEDIUM') {Средний}
+            @case ('LOW') {Низкий}
+            @default {
+              {{ focus.priority }}
+            }
+          }
+        </span>
+      </p>
+      <p class="focus-reason">{{ focusDeadlineLabel(focus.reason) }}</p>
+    </article>
+  } @empty {
+    <p>Важных задач пока нет</p>
+  }
+</div>

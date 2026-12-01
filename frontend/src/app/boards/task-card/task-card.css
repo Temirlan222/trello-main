@@ -1,0 +1,137 @@
+.app-button {
+  font-weight: bold;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 15px;
+}
+
+.card-date {
+  color: #52627a;
+  font-size: 14px;
+}
+
+.app-button:hover {
+  color: #2c4a52;
+}
+
+.card-details input,
+.card-details select,
+.card-details textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid #dfe5ef;
+  padding-top: 12px;
+}
+
+.card-description,
+.card-setting {
+  background-color: #f8fafc;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.card-description {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.card-details .card-setting label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.card-setting input,
+.card-setting select {
+  margin-top: 4px;
+  font-weight: normal;
+}
+
+.card-delete {
+  border-top: 1px solid #dfe5ef;
+  padding-top: 12px;
+}
+
+.card-description h4 {
+  margin: 0 0 8px;
+}
+
+.card-description p {
+  margin: 0 0 12px;
+}
+
+.card-description .description-empty {
+  color: #52627a;
+}
+
+.card-details .card-action,
+.card-details .delete-action {
+  margin-bottom: 0;
+}
+
+.description-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.card-details .action-error {
+  margin: 8px 0 0;
+}
+
+:host {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+}
+
+:host(.high-priority) {
+  border-left: 4px solid var(--priority-high-border);
+}
+
+:host(.medium-priority) {
+  border-left: 4px solid var(--priority-medium-border);
+}
+
+:host(.low-priority) {
+  border-left: 4px solid var(--priority-low-border);
+}
+
+:host label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+:host button {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.card-action {
+  padding: 6px 10px;
+  background-color: white;
+  color: #365fc1;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}
+
+.card-details input,
+.card-details textarea,
+.card-details select {
+  min-width: 0;
+  padding: 6px 8px;
+  background-color: white;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}

@@ -1,0 +1,21 @@
+<div class="column-heading">
+  <h3>{{ column().name }}</h3>
+  <span class="card-count">{{ column().cards.length }}</span>
+</div>
+<ng-content />
+<div class="column-footer">
+  @if (creatingCard()) {
+    <form (submit)="$event.preventDefault(); cardCreated.emit(newTitle.value)">
+      <input #newTitle aria-label="Название карточки" placeholder="Название карточки" />
+      <button type="submit">Добавить</button>
+      <button type="button" (click)="creationCancelled.emit()">Отмена</button>
+    </form>
+    @if (createError()) {
+      <p class="action-error" role="alert">Не удалось создать карточку. Попробуй ещё раз.</p>
+    }
+  } @else {
+    <button type="button" class="create-trigger" (click)="creationStarted.emit()">
+      + Добавить карточку
+    </button>
+  }
+</div>

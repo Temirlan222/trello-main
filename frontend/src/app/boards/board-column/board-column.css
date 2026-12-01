@@ -1,0 +1,67 @@
+:host form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+:host {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 16px;
+  background-color: #ecf0f6;
+  border-radius: 12px;
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-heading {
+  display: flex;
+  gap: 8px;
+}
+
+.column-heading h3 {
+  flex: 1;
+}
+
+.column-footer {
+  margin-top: auto;
+}
+
+.card-count {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #dae1eb;
+  color: #44546d;
+}
+
+.create-trigger,
+:host form button {
+  padding: 6px 10px;
+  background-color: white;
+  color: #365fc1;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}
+
+.create-trigger {
+  text-align: left;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+:host form input {
+  min-width: 0;
+  padding: 6px 8px;
+  background-color: white;
+  border: 1px solid #cbd5e4;
+  border-radius: 8px;
+}
+
+.column-footer input,
+.column-footer button {
+  width: 100%;
+  box-sizing: border-box;
+}

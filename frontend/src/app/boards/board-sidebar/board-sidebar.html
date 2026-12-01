@@ -1,0 +1,53 @@
+<h2>Мои доски</h2>
+@if (isLoading()) {
+  <p>Загрузка досок...</p>
+}
+@if (loadError()) {
+  <p class="action-error" role="alert">Не удалось загрузить доски. Проверь, запущен ли бэкенд.</p>
+}
+
+@if (!isLoading() && !loadError() && boards().length === 0) {
+  <p>Досок пока нет. Создай первую.</p>
+}
+
+@for (board of boards(); track board.id) {
+  <div class="board-row" [class.app-desk]="openedBoardId() === board.id">
+    <button type="button" class="board-name" (click)="boardSelected.emit(board.id)">
+      {{ board.name }}
+    </button>
+    <button
+      class="board-more"
+      type="button"
+      (click)="toggleBoardActions(board.id)"
+      [attr.aria-label]="'Действия для доски ' + board.name"
+    >
+      ⋯
+    </button>
+  </div>
+  @if (boardActionsId() === board.id) {
+    <div class="board-delete">
+      <button type="button" class="delete-action" (click)="requestDelete(board.id)">
+        Удалить доску
+      </button>
+    </div>
+  }
+  @if (boardDeleteErrorId() === board.id) {
+    <p class="action-error" role="alert">Не удалось удалить доску. Попробуй ещё раз.</p>
+  }
+}
+<div class="create-board">
+  @if (creatingBoard()) {
+    <form (submit)="$event.preventDefault(); boardCreated.emit(boardName.value)">
+      <input #boardName aria-label="Название доски" placeholder="Название доски" />
+      <button type="submit">Добавить</button>
+      <button type="button" (click)="creationCancelled.emit()">Отмена</button>
+    </form>
+    @if (boardCreateError()) {
+      <p class="action-error" role="alert">Не удалось создать доску. Попробуй ещё раз.</p>
+    }
+  } @else {
+    <button class="create-trigger" type="button" (click)="creationStarted.emit()">
+      + Новая доска
+    </button>
+  }
+</div>

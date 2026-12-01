@@ -1,0 +1,69 @@
+.focus-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.focus-heading h3 {
+  flex: 1;
+}
+
+.focus-heading span {
+  color: #52627a;
+  font-size: 14px;
+}
+
+.focus-item p {
+  color: #52627a;
+  font-size: 14px;
+}
+
+:host {
+  background: #e9eeff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  inline-size: fit-content;
+}
+
+:host h3 {
+  margin: 0;
+  color: #283d83;
+}
+
+.focus-items {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.focus-item {
+  flex: 1;
+  min-width: 160px;
+  background-color: white;
+  border: 1px solid #dfe5ef;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.focus-item p {
+  margin: 8px 0 0;
+}
+
+.focus-item .focus-reason {
+  border-top: 1px solid #dfe5ef;
+  padding-top: 8px;
+}
+
+.focus-item.high-priority {
+  border-left: 4px solid var(--priority-high-border);
+}
+
+.focus-item.medium-priority {
+  border-left: 4px solid var(--priority-medium-border);
+}
+
+.focus-item.low-priority {
+  border-left: 4px solid var(--priority-low-border);
+}
